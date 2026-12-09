@@ -1,0 +1,26 @@
+[
+  {
+    "id": "dummy-1",
+    "imageUrl": "/uploads/dummy-tws.svg",
+    "link": "https://www.tiktok.com/@tiktokshop_id",
+    "createdAt": "2026-12-09T08:15:00.000Z"
+  },
+  {
+    "id": "dummy-2",
+    "imageUrl": "/uploads/dummy-serum.svg",
+    "link": "https://www.tiktok.com/tag/tiktokmademebuyit",
+    "createdAt": "2026-12-09T08:14:00.000Z"
+  },
+  {
+    "id": "dummy-3",
+    "imageUrl": "/uploads/dummy-tumbler.svg",
+    "link": "https://www.tiktok.com/tag/racuntiktok",
+    "createdAt": "2026-12-09T08:13:00.000Z"
+  },
+  {
+    "id": "dummy-4",
+    "imageUrl": "/uploads/dummy-tripod.svg",
+    "link": "https://www.tiktok.com/tag/tiktokfinds",
+    "createdAt": "2026-12-09T08:12:00.000Z"
+  }
+]

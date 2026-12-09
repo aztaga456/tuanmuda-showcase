@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111111"/>
+      <stop offset="100%" stop-color="#2b2b2b"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#g1)"/>
+  <circle cx="200" cy="180" r="85" fill="#fe2c55" opacity="0.18"/>
+  <rect x="135" y="110" width="130" height="145" rx="28" fill="#ffffff"/>
+  <circle cx="200" cy="175" r="34" fill="#111111"/>
+  <circle cx="200" cy="175" r="14" fill="#25f4ee"/>
+  <text x="200" y="315" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">TWS Earbuds Pro</text>
+  <text x="200" y="345" font-family="system-ui, sans-serif" font-size="14" fill="#25f4ee" text-anchor="middle">TikTok Viral</text>
+</svg>

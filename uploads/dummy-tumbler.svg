@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#bfdbfe"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#g3)"/>
+  <rect x="145" y="90" width="110" height="175" rx="18" fill="#1e3a8a"/>
+  <rect x="160" y="70" width="80" height="24" rx="8" fill="#3b82f6"/>
+  <rect x="165" y="135" width="70" height="40" rx="8" fill="#93c5fd"/>
+  <text x="200" y="315" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#1e3a8a" text-anchor="middle">Tumbler Aesthetic</text>
+  <text x="200" y="345" font-family="system-ui, sans-serif" font-size="14" fill="#2563eb" text-anchor="middle">TikTok Finds</text>
+</svg>

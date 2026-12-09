@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Showcase</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #e9e9ee;
+      color: #1d1d1f;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: #f5f5f7;
+      padding: 16px;
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.06);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .btn-link {
+      text-decoration: none;
+      background: #1d1d1f;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .panel {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      margin-bottom: 24px;
+    }
+
+    .panel h2 {
+      font-size: 16px;
+      margin-bottom: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    input[type="url"],
+    input[type="text"],
+    input[type="file"] {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #d2d2d7;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #0071e3;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #0062c4;
+    }
+
+    .btn-secondary {
+      background: #e8e8ed;
+      color: #1d1d1f;
+    }
+
+    .btn-danger {
+      background: #ff3b30;
+      color: #fff;
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #0071e3;
+    }
+
+    .status.error {
+      color: #ff3b30;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      border: 1px solid #ececef;
+      border-radius: 10px;
+    }
+
+    .item img {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+      background: #f0f0f0;
+    }
+
+    .item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-info a {
+      color: #0071e3;
+      text-decoration: none;
+      font-size: 14px;
+      word-break: break-all;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .empty {
+      color: #888;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Admin Showcase</h1>
+      <a class="btn-link" href="/" target="_blank">Lihat Showcase</a>
+    </header>
+
+    <section class="panel">
+      <h2>Tambah Produk</h2>
+      <form id="addForm">
+        <div class="form-row">
+          <div>
+            <label for="image">Gambar Produk</label>
+            <input id="image" name="image" type="file" accept="image/*" required />
+          </div>
+          <div>
+            <label for="link">Link Produk</label>
+            <input id="link" name="link" type="text" placeholder="https://tokopedia.com/..." required />
+          </div>
+          <button class="btn-primary" type="submit">Upload</button>
+        </div>
+        <p id="status" class="status" hidden></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Daftar Isi Showcase</h2>
+      <div id="list" class="list"></div>
+    </section>
+  </div>
+
+  <script>
+    const addForm = document.getElementById('addForm');
+    const statusEl = document.getElementById('status');
+    const listEl = document.getElementById('list');
+
+    function showStatus(msg, isError = false) {
+      statusEl.textContent = msg;
+      statusEl.className = isError ? 'status error' : 'status';
+      statusEl.hidden = false;
+    }
+
+    async function loadItems() {
+      const res = await fetch('/api/items');
+      const items = await res.json();
+      listEl.innerHTML = '';
+
+      if (!items.length) {
+        listEl.innerHTML = '<p class="empty">Belum ada item.</p>';
+        return;
+      }
+
+      items.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'item';
+
+        const img = document.createElement('img');
+        img.src = item.imageUrl;
+        img.alt = 'Produk';
+
+        const info = document.createElement('div');
+        info.className = 'item-info';
+        const link = document.createElement('a');
+        link.href = item.link;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = item.link;
+        info.appendChild(link);
+
+        const actions = document.createElement('div');
+        actions.className = 'item-actions';
+
+        const editBtn = document.createElement('button');
+        editBtn.className = 'btn-secondary';
+        editBtn.textContent = 'Edit Link';
+        editBtn.onclick = async () => {
+          const newLink = prompt('Masukkan link baru:', item.link);
+          if (!newLink || newLink.trim() === item.link) return;
+          const formData = new FormData();
+          formData.append('link', newLink.trim());
+          const res = await fetch(`/api/items/${item.id}`, {
+            method: 'PUT',
+            body: formData,
+          });
+          if (res.ok) loadItems();
+          else alert('Gagal mengupdate link.');
+        };
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'btn-danger';
+        delBtn.textContent = 'Hapus';
+        delBtn.onclick = async () => {
+          if (!confirm('Hapus item ini dari showcase?')) return;
+          const res = await fetch(`/api/items/${item.id}`, { method: 'DELETE' });
+          if (res.ok) loadItems();
+          else alert('Gagal menghapus item.');
+        };
+
+        actions.append(editBtn, delBtn);
+        row.append(img, info, actions);
+        listEl.appendChild(row);
+      });
+    }
+
+    addForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(addForm);
+      showStatus('Mengupload...');
+
+      try {
+        const res = await fetch('/api/items', {
+          method: 'POST',
+          body: formData,
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showStatus(data.error || 'Gagal upload.', true);
+          return;
+        }
+        addForm.reset();
+        showStatus('Berhasil ditambahkan ke showcase!');
+        loadItems();
+      } catch {
+        showStatus('Terjadi kesalahan jaringan.', true);
+      }
+    });
+
+    loadItems();
+  </script>
+</body>
+</html>
